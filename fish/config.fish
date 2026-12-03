@@ -14,11 +14,17 @@ set -gx QSYS_ROOTDIR "$QUARTUS_ROOTDIR/sopc_builder/bin"
 fish_add_path -P "$GOPATH/bin" "$HOME/.local/bin"
 fish_add_path --path --append --move "$QUARTUS_ROOTDIR/bin"
 
-# enter window manager on tty1 login
-if status is-login && test (tty) = /dev/tty1
-    set -gx NO_AT_BRIDGE 1
-    mkdir -p "$XDG_STATE_HOME/log"; or return
-    exec dbus-run-session mango >"$XDG_STATE_HOME/log/mango.log" 2>&1
+# start session based on tty#
+if status is-login
+    switch (tty)
+        case /dev/tty1
+            set -gx NO_AT_BRIDGE 1
+            mkdir -p "$XDG_STATE_HOME/log"; or return
+            exec dbus-run-session mango >"$XDG_STATE_HOME/log/mango.log" 2>&1
+
+        case /dev/tty2
+            tmux new-session
+    end
 end
 
 # interactive shell setup
@@ -60,17 +66,17 @@ if status is-interactive
     # gentoo
     abbr -a ea 'doas emerge -a'
     abbr -a ew 'doas emerge -W'
+    abbr -a ec 'doas emerge -c'
     abbr -a eu 'equery uses'
     abbr -a ep 'doas emlop p'
     abbr -a bl "doas sh -c 'tail -fn 50 /var/tmp/portage/*/*/temp/build.log'"
     abbr -a rc 'doas rc-service'
-    abbr -a ug 'upgrade'
+    abbr -a ug upgrade
 
     # utils
     abbr -a c clear
     abbr -a cr 'codex resume'
     abbr -a z 'zathura --fork'
-    abbr -a ap airpods
     abbr -a dp 'doas poweroff'
     abbr -a dr 'doas reboot'
     abbr -a vpn 'doas openconnect --user='hchaudhr@app' myvpn.ubc.ca'
