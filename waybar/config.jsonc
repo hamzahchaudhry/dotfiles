@@ -3,7 +3,7 @@
 
   "modules-left": ["group/traym", "custom/tasks", "mango/workspaces"],
 
-  "modules-right": ["idle_inhibitor", "cpu", "temperature", "battery#power", "memory", "privacy", "wireplumber", "wireplumber#source", "backlight", "battery", "clock"],
+  "modules-right": ["cpu", "temperature", "battery#power", "memory", "privacy", "wireplumber", "wireplumber#source", "backlight", "battery", "clock"],
 
   "group/traym": {
     "orientation": "horizontal",
@@ -23,12 +23,6 @@
   },
 
   "mango/workspaces": { "hide-empty": true, "on-click": "activate" },
-
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": { "activated": " ", "deactivated": " " },
-    "tooltip": false
-  },
 
   "cpu": {
     "format": " {usage}%   {avg_frequency}GHz",
