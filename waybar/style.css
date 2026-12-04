@@ -16,7 +16,7 @@ window#waybar {
 }
 
 #custom-trayicon, #custom-tasks,
-#idle_inhibitor, #cpu, #temperature, #memory, #privacy,
+#cpu, #temperature, #memory, #privacy,
 #wireplumber, #backlight, #battery, #clock { padding: 0 8px; }
 
 #custom-trayicon { font-size: 18px; }
@@ -49,11 +49,6 @@ window#waybar {
   font-weight: 600;
 }
 
-#custom-trayicon, #idle_inhibitor, #cpu, #temperature, #memory, #privacy,
+#custom-trayicon, #cpu, #temperature, #memory, #privacy,
 #wireplumber.muted, #wireplumber.source.source-muted, #battery.power, #battery.charging,
 #battery.plugged, #battery.full { color: @muted; }
-
-#idle_inhibitor.activated {
-  color: @accent;
-  font-weight: 600;
-}
