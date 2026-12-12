@@ -80,6 +80,7 @@ if status is-interactive
     abbr -a dp 'doas poweroff'
     abbr -a dr 'doas reboot'
     abbr -a vpn 'doas openconnect --user='hchaudhr@app' myvpn.ubc.ca'
+    abbr -a lw librewolf
 
     # fzf
     source /usr/share/fzf/key-bindings.fish
