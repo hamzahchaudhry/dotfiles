@@ -7,6 +7,7 @@ local tools = {
 	"bash-language-server",
 	"lua-language-server",
 	"neocmakelsp",
+	"prettier",
 	"stylua",
 	"termux-language-server",
 }
@@ -35,14 +36,22 @@ vim.diagnostic.config({ virtual_text = true })
 
 -- formatting
 require("conform").setup({
+	formatters = {
+		prettier = { prepend_args = { "--trailing-comma", "none" } },
+	},
 	formatters_by_ft = {
 		fish = { "fish_indent" },
+		jsonc = { "prettier" },
 		lua = { "stylua" },
 	},
 })
 
 vim.api.nvim_create_user_command("Format", function()
-	require("conform").format({
-		lsp_format = "fallback",
-	})
+	require("conform").format({ lsp_format = "fallback", quiet = true }, function(err, did_edit)
+		if err then
+			vim.notify(err, vim.log.levels.WARN)
+		else
+			vim.notify(did_edit and "Formatted" or "No changes needed")
+		end
+	end)
 end, {})
