@@ -2,7 +2,7 @@
 Version=1.0
 Name=NVIDIA GeForce NOW
 GenericName=NVIDIA GeForce NOW
-Exec=/home/hamzah/.local/bin/geforcenow
+Exec=geforcenow
 Icon=com.nvidia.geforcenow
 Type=Application
 Categories=Network;Game;
