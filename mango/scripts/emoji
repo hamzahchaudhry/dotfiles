@@ -1,3 +1,3 @@
 #!/bin/sh
-choice=$(fuzzel --dmenu --prompt='emoji: ' < "$HOME/.local/share/emoji-picker/emojis") || exit
+choice=$(fuzzel --dmenu --mesg=emoji < "$HOME/.local/share/emoji-picker/emojis") || exit
 printf '%s' "${choice%% *}" | wl-copy

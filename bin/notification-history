@@ -1,0 +1,9 @@
+#!/bin/sh
+
+selection=$(
+  makoctl history -j |
+  jq -r '.[] | [.app_name, .summary, .body] | join("  ") | gsub("\n"; " ")' |
+  fuzzel --dmenu --mesg=notifications
+) || exit 0
+
+[ -n "$selection" ] && notify-send -c history -t 0 -- "$selection"
