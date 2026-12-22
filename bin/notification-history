@@ -2,7 +2,10 @@
 
 selection=$(
   makoctl history -j |
-  jq -r '.[] | [.app_name, .summary, .body] | join("  ") | gsub("\n"; " ")' |
+  jq -r '.[] | ([.app_name, .summary, .body] | join("  ") | gsub("\n"; " "))
+    + "\u0000icon\u001f" + (.app_icon // "" |
+      if test("^[A-Za-z0-9_.-]+$") then "\(.),/usr/share/icons/AdwaitaLegacy/32x32/legacy/\(.).png"
+      else . end)' |
   fuzzel --dmenu --mesg=notifications
 ) || exit 0
 
