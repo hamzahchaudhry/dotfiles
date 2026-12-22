@@ -3,7 +3,18 @@
 
   "modules-left": ["group/traym", "custom/tasks", "mango/workspaces"],
 
-  "modules-right": ["cpu", "temperature", "battery#power", "memory", "privacy", "wireplumber", "wireplumber#source", "backlight", "battery", "clock"],
+  "modules-right": [
+    "cpu",
+    "temperature",
+    "battery#power",
+    "memory",
+    "privacy",
+    "wireplumber",
+    "wireplumber#source",
+    "backlight",
+    "battery",
+    "clock"
+  ],
 
   "group/traym": {
     "orientation": "horizontal",
@@ -93,6 +104,17 @@
 
   "clock": {
     "format": "{:%a, %m-%d %I:%M %p}",
-    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    "tooltip-format": "<span size='16pt'><tt>{calendar}</tt></span>",
+    "calendar": {
+      "format": {
+        "months": "<big>{}</big>",
+        "today": "<span foreground='#e3b341'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click": "shift_up",
+      "on-click-right": "shift_down",
+      "on-click-middle": "shift_reset"
+    }
   }
 }
