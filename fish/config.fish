@@ -5,6 +5,7 @@ set -gx PLATFORMIO_CORE_DIR "$XDG_DATA_HOME/platformio"
 set -gx GOPATH "$XDG_DATA_HOME/go"
 set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
 set -gx OLLAMA_MODELS "$XDG_DATA_HOME/ollama/models"
+set -gx NPM_CONFIG_USERCONFIG "$XDG_CONFIG_HOME/npm/npmrc"
 
 set -gx ALTERA_ROOT "$HOME/.local/opt/altera/25.1"
 set -gx QUARTUS_ROOTDIR "$ALTERA_ROOT/quartus"
